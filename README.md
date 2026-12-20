@@ -170,3 +170,7 @@ The end-to-end test starts the server, sends a message over SMTP to a local user
 ```
 
 Artifacts are written under `dist/`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
