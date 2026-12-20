@@ -1,0 +1,21 @@
+[Unit]
+Description=Youju self-hosted POP3/SMTP mail server
+After=network.target
+
+[Service]
+Type=simple
+User=youju
+Group=youju
+ExecStart=/usr/bin/youju serve --config /etc/youju/youju.toml
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/youju
+AmbientCapabilities=
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

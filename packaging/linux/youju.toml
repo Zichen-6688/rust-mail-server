@@ -1,0 +1,8 @@
+hostname = "localhost"
+bind = "127.0.0.1"
+smtp_port = 2525
+submission_port = 2587
+pop3_port = 1110
+data_dir = "/var/lib/youju"
+domains = ["localhost"]
+max_message_bytes = 10485760

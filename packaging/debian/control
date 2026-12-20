@@ -1,0 +1,11 @@
+Package: youju
+Version: 0.1.0
+Section: mail
+Priority: optional
+Architecture: amd64
+Maintainer: Youju Maintainers <youju@localhost>
+Depends: libc6
+Description: Self-hosted POP3 and SMTP mail server
+ Youju (邮局) is a small self-hosted mail server with SMTP and POP3 only.
+ It stores mail for local users, requires authentication for POP3 and
+ submission, and refuses to relay to external domains.

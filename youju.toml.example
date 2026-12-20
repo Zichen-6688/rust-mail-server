@@ -1,0 +1,21 @@
+# Youju / 邮局 — example configuration
+# Defaults bind to localhost only. Change bind to 0.0.0.0 only on a trusted network
+# or behind a firewall, and enable TLS before exposing the service.
+
+hostname = "localhost"
+bind = "127.0.0.1"
+
+# Unprivileged defaults so the server can run without root.
+# Map these to 25 / 587 / 110 in a firewall or reverse proxy if needed.
+smtp_port = 2525
+submission_port = 2587
+pop3_port = 1110
+
+data_dir = "./data"
+domains = ["localhost"]
+max_message_bytes = 10485760
+
+# Optional TLS. Both files must be PEM. When set, SMTP advertises STARTTLS
+# and POP3 advertises STLS. Implicit TLS ports (465/995) are not provided.
+# tls_cert = "/etc/youju/fullchain.pem"
+# tls_key = "/etc/youju/privkey.pem"

@@ -1,0 +1,25 @@
+#!/bin/sh
+set -e
+
+if ! getent group youju >/dev/null; then
+    addgroup --system youju
+fi
+if ! getent passwd youju >/dev/null; then
+    adduser --system --ingroup youju --home /var/lib/youju --no-create-home \
+        --disabled-login --gecos "Youju mail server" youju
+fi
+
+mkdir -p /var/lib/youju /etc/youju
+chown youju:youju /var/lib/youju
+chmod 750 /var/lib/youju
+
+if [ -f /etc/youju/youju.toml ]; then
+    chown root:youju /etc/youju/youju.toml
+    chmod 640 /etc/youju/youju.toml
+fi
+
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload >/dev/null 2>&1 || true
+fi
+
+exit 0
